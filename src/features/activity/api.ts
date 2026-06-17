@@ -13,19 +13,21 @@ export interface AzureActivityResponse {
   activity: Record<string, number>;
 }
 
-export function useCommitActivity(year: number) {
+export function useCommitActivity(year: number, enabled = true) {
   return useQuery({
     queryKey: ["commitActivity", year],
     queryFn: () =>
       get<CommitActivityResponse>(`/connections/github/activity?year=${year}`),
+    enabled,
   });
 }
 
-export function useAzureActivity(year: number) {
+export function useAzureActivity(year: number, enabled = true) {
   return useQuery({
     queryKey: ["azureActivity", year],
     queryFn: () =>
       get<AzureActivityResponse>(`/connections/azure/activity?year=${year}`),
+    enabled,
   });
 }
 
@@ -35,12 +37,13 @@ export interface BitbucketActivityResponse {
   activity: Record<string, number>;
 }
 
-export function useBitbucketActivity(year: number) {
+export function useBitbucketActivity(year: number, enabled = true) {
   return useQuery({
     queryKey: ["bitbucketActivity", year],
     queryFn: () =>
       get<BitbucketActivityResponse>(
         `/connections/bitbucket/activity?year=${year}`
       ),
+    enabled,
   });
 }
